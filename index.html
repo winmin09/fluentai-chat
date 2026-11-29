@@ -73,7 +73,7 @@
             </div>
 
             <div class="flex items-center space-x-2">
-                <div class="hidden sm:flex items-center space-x-1 px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs rounded-lg">
+                <div class="hidden lg:flex items-center space-x-1 px-3 py-1 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs rounded-lg">
                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>GPT-OSS 120B / 20B</span>
                 </div>
@@ -115,11 +115,11 @@
 
             <!-- Drawer: Settings Panel -->
             <aside id="settings-panel" class="fixed inset-y-0 right-0 w-full max-w-md bg-slate-900 border-l border-slate-800 p-6 flex flex-col justify-between z-30 transform translate-x-full transition-transform duration-300 ease-in-out shadow-2xl">
-                <div class="space-y-6 overflow-y-auto pr-1">
+                <div class="space-y-5 overflow-y-auto pr-1">
                     <div class="flex items-center justify-between pb-3 border-b border-slate-800">
                         <div class="flex items-center space-x-2">
                             <i data-lucide="sliders" class="w-5 h-5 text-indigo-400"></i>
-                            <h2 class="font-semibold text-slate-100 text-base">상황 & 캐릭터 설정</h2>
+                            <h2 class="font-semibold text-slate-100 text-base">상황 & 캐릭터 / 음성 설정</h2>
                         </div>
                         <button id="btn-close-config" class="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition">
                             <i data-lucide="x" class="w-5 h-5"></i>
@@ -160,8 +160,35 @@
                         </label>
                     </div>
 
+                    <!-- TTS Voice & Speed Settings -->
+                    <div class="p-3 bg-slate-800/60 rounded-xl border border-slate-700/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-200 flex items-center space-x-1.5">
+                                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-indigo-400"></i>
+                                <span>AI 음성 (TTS) 설정</span>
+                            </span>
+                            <button type="button" id="btn-preview-voice" class="text-[11px] px-2 py-0.5 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 border border-indigo-500/40 rounded transition">
+                                미리듣기
+                            </button>
+                        </div>
+                        <div>
+                            <label for="select-tts-voice" class="block text-[11px] text-slate-400 mb-1">목소리 선택 (영어 원어민 음성)</label>
+                            <select id="select-tts-voice" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                                <option value="">기본 영어 음성 (자동 선택)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="select-tts-rate" class="block text-[11px] text-slate-400 mb-1">말하기 속도</label>
+                            <select id="select-tts-rate" class="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-slate-100 focus:outline-none focus:border-indigo-500">
+                                <option value="0.7">0.7x (느리게 - 초급/청취 연습)</option>
+                                <option value="1.0" selected>1.0x (보통 - 자연스러운 속도)</option>
+                                <option value="1.2">1.2x (빠르게 - 원어민 실전 속도)</option>
+                            </select>
+                        </div>
+                    </div>
+
                     <!-- Input Fields -->
-                    <div class="space-y-4 pt-2 border-t border-slate-800">
+                    <div class="space-y-3.5 pt-2 border-t border-slate-800">
                         <div>
                             <label for="input-character-name" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">캐릭터 이름</label>
                             <input id="input-character-name" type="text" placeholder="예: Alex" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
@@ -174,7 +201,7 @@
 
                         <div>
                             <label for="input-situation" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">상황 및 목적 설정</label>
-                            <textarea id="input-situation" rows="3" placeholder="예: 카페에서 커피 마시며 자유 대화" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+                            <textarea id="input-situation" rows="2" placeholder="예: 카페에서 커피 마시며 자유 대화" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-none"></textarea>
                         </div>
 
                         <div>
@@ -183,11 +210,11 @@
                         </div>
 
                         <div>
-                            <label for="select-level" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">영어 피드백 레벨</label>
+                            <label for="select-level" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">영어 난이도 및 피드백 레벨</label>
                             <select id="select-level" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 focus:outline-none focus:border-indigo-500">
-                                <option value="Beginner">초급</option>
-                                <option value="Intermediate" selected>중급</option>
-                                <option value="Advanced">고급</option>
+                                <option value="Beginner">초급 (Beginner - 쉬운 단어·짧은 문장)</option>
+                                <option value="Intermediate" selected>중급 (Intermediate - 자연스러운 구어체)</option>
+                                <option value="Advanced">고급 (Advanced - 원어민 이디엄·슬랭·심화)</option>
                             </select>
                         </div>
                     </div>
@@ -201,17 +228,40 @@
 
             <!-- Chat View Section -->
             <section class="flex-1 flex flex-col h-full bg-slate-950 relative overflow-hidden">
-                <div class="px-6 py-3 bg-slate-900/40 border-b border-slate-800/60 flex items-center justify-between text-xs text-slate-400 shrink-0">
-                    <div class="flex items-center space-x-2 overflow-hidden">
-                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span class="font-medium text-slate-300">현재 상황:</span>
+                <!-- Sub-Header Banner: Scenario + Quick Toggles -->
+                <div class="px-4 md:px-6 py-2.5 bg-slate-900/60 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 shrink-0">
+                    <div class="flex items-center space-x-2 overflow-hidden min-w-0 flex-1">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                        <span class="font-medium text-slate-300 shrink-0">현재 상황:</span>
                         <span id="current-scenario-desc" class="truncate text-slate-400">설정 버튼을 눌러 상황을 지정하세요.</span>
                     </div>
-                    <!-- 한국어 해석 토글 버튼 -->
-                    <button id="btn-toggle-translation-banner" class="flex items-center space-x-1.5 px-2.5 py-1 rounded border transition cursor-pointer text-indigo-400 bg-indigo-500/10 border-indigo-500/20 hover:bg-indigo-500/20 shrink-0">
-                        <i data-lucide="languages" class="w-3.5 h-3.5" id="translation-icon"></i>
-                        <span id="translation-status-text">해석 켜짐</span>
-                    </button>
+
+                    <!-- Quick Controls: TTS Mute / Speed / Study Aid / Translation -->
+                    <div class="flex items-center space-x-1.5 shrink-0">
+                        <!-- TTS 음소거 토글 -->
+                        <button id="btn-toggle-tts-mute" class="flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-emerald-400 bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/20" title="자동 음성 읽기 켜기/끄기">
+                            <i data-lucide="volume-2" class="w-3.5 h-3.5" id="tts-mute-icon"></i>
+                            <span id="tts-mute-text" class="hidden sm:inline">음성 켜짐</span>
+                        </button>
+
+                        <!-- TTS 속도 순환 버튼 (1.0x -> 1.2x -> 0.7x) -->
+                        <button id="btn-cycle-tts-rate" class="flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-slate-300 bg-slate-800/80 border-slate-700 hover:bg-slate-700 font-mono text-[11px]" title="말하기 속도 조절 (0.7x / 1.0x / 1.2x)">
+                            <i data-lucide="gauge" class="w-3.5 h-3.5 text-indigo-400"></i>
+                            <span id="tts-rate-badge">1.0x</span>
+                        </button>
+
+                        <!-- 학습 보조 (끊어 읽기 & 문장 성분) 토글 -->
+                        <button id="btn-toggle-study-aid" class="flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-amber-400 bg-amber-500/10 border-amber-500/20 hover:bg-amber-500/20" title="끊어 읽기 및 문장 성분(S/V/O) 분석 표시">
+                            <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                            <span id="study-aid-status-text">학습보조 켜짐</span>
+                        </button>
+
+                        <!-- 한국어 해석 토글 -->
+                        <button id="btn-toggle-translation-banner" class="flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-indigo-400 bg-indigo-500/10 border-indigo-500/20 hover:bg-indigo-500/20" title="한국어 해석 표시/숨김">
+                            <i data-lucide="languages" class="w-3.5 h-3.5"></i>
+                            <span id="translation-status-text">해석 켜짐</span>
+                        </button>
+                    </div>
                 </div>
 
                 <div id="chat-box" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6"></div>
@@ -224,7 +274,7 @@
                 <div id="input-container-box" class="p-4 border-t border-slate-800 bg-slate-900/80 backdrop-blur-md shrink-0">
                     <form id="chat-form" class="max-w-4xl mx-auto flex items-center space-x-2">
                         <div class="relative flex-1">
-                            <input id="user-input" type="text" autocomplete="off" placeholder="영어 또는 한국어로 대답해 보세요..." class="w-full py-3 pl-4 pr-10 bg-slate-800 border border-slate-700/80 rounded-xl text-slate-100 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 placeholder-slate-500 transition">
+                            <input id="user-input" type="text" autocomplete="off" placeholder="영어 또는 한국어로 편하게 대답해 보세요..." class="w-full py-3 pl-4 pr-10 bg-slate-800 border border-slate-700/80 rounded-xl text-slate-100 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 placeholder-slate-500 transition">
                             <button type="button" id="btn-mic" class="absolute right-2.5 top-2.5 p-1 text-slate-400 hover:text-indigo-400 rounded-lg transition" title="음성 입력">
                                 <i data-lucide="mic" class="w-5 h-5"></i>
                             </button>
@@ -307,36 +357,99 @@
             throw lastError || new Error("Groq API 모델 및 키 요청 시도가 모두 실패하였습니다.");
         }
 
-        // --- TTS (Web Speech API) 기능 ---
-        function speakEnglishText(text) {
+        // --- 전역 오디오(TTS) 설정 상태 관리 ---
+        const STORAGE_KEY_TTS = 'fluentai_tts_settings';
+        let ttsSettings = loadTtsSettings();
+
+        function loadTtsSettings() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_TTS);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        muted: Boolean(parsed.muted),
+                        rate: [0.7, 1.0, 1.2].includes(Number(parsed.rate)) ? Number(parsed.rate) : 1.0,
+                        voiceURI: parsed.voiceURI || ''
+                    };
+                }
+            } catch (e) {
+                console.error("Failed to load TTS settings:", e);
+            }
+            return { muted: false, rate: 1.0, voiceURI: '' };
+        }
+
+        function saveTtsSettings() {
+            try {
+                localStorage.setItem(STORAGE_KEY_TTS, JSON.stringify(ttsSettings));
+            } catch (e) {
+                console.error("Failed to save TTS settings:", e);
+            }
+        }
+
+        // --- TTS (Web Speech API) 목소리 목록 로드 및 재생 ---
+        let availableEnglishVoices = [];
+
+        function populateVoiceList() {
+            if (!('speechSynthesis' in window)) return;
+            const allVoices = window.speechSynthesis.getVoices();
+            availableEnglishVoices = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+            const voiceSelect = document.getElementById('select-tts-voice');
+            if (!voiceSelect) return;
+
+            const currentSavedURI = ttsSettings.voiceURI;
+            voiceSelect.innerHTML = '<option value="">기본 영어 음성 (자동 추천)</option>';
+
+            availableEnglishVoices.forEach(voice => {
+                const opt = document.createElement('option');
+                opt.value = voice.voiceURI;
+                opt.textContent = `${voice.name} (${voice.lang})`;
+                if (voice.voiceURI === currentSavedURI) {
+                    opt.selected = true;
+                }
+                voiceSelect.appendChild(opt);
+            });
+        }
+
+        if ('speechSynthesis' in window) {
+            populateVoiceList();
+            window.speechSynthesis.onvoiceschanged = populateVoiceList;
+        }
+
+        function speakEnglishText(text, forcePlay = false) {
             if (!('speechSynthesis' in window) || !text) return;
-            
-            // 기존에 재생 중인 음성이 있으면 중지
+            if (ttsSettings.muted && !forcePlay) return;
+
             window.speechSynthesis.cancel();
 
-            const utterance = new SpeechSynthesisUtterance(text);
+            // 마크다운 별표(*) 제거 후 읽기
+            const cleanText = String(text).replace(/\*\*/g, '').replace(/\*/g, '').trim();
+            if (!cleanText) return;
+
+            const utterance = new SpeechSynthesisUtterance(cleanText);
             utterance.lang = 'en-US';
-            utterance.rate = 0.95; // 자연스러운 속도
+            utterance.rate = ttsSettings.rate || 1.0;
             utterance.pitch = 1.0;
 
-            // 영어 원어민 목소리 우선 선택
             const voices = window.speechSynthesis.getVoices();
-            const preferredVoice = voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha')))
-                                || voices.find(v => v.lang.startsWith('en-'));
-            if (preferredVoice) {
-                utterance.voice = preferredVoice;
+            let chosenVoice = null;
+
+            if (ttsSettings.voiceURI) {
+                chosenVoice = voices.find(v => v.voiceURI === ttsSettings.voiceURI);
+            }
+            if (!chosenVoice) {
+                chosenVoice = voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha')))
+                           || voices.find(v => v.lang.startsWith('en-'));
+            }
+            if (chosenVoice) {
+                utterance.voice = chosenVoice;
+                utterance.lang = chosenVoice.lang;
             }
 
             window.speechSynthesis.speak(utterance);
         }
 
-        // 브라우저 비동기 음성 목록 로드 대응
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.onvoiceschanged = () => {
-                window.speechSynthesis.getVoices();
-            };
-        }
-
+        // --- DOM 요소 참조 ---
         const appRoot = document.getElementById('app-root');
         const btnConfig = document.getElementById('btn-config');
         const btnCloseConfig = document.getElementById('btn-close-config');
@@ -345,9 +458,16 @@
         const btnNewChat = document.getElementById('btn-new-chat');
         const btnApplySettings = document.getElementById('btn-apply-settings');
         
-        // 해석 토글 관련 요소
+        const btnToggleTtsMute = document.getElementById('btn-toggle-tts-mute');
+        const ttsMuteText = document.getElementById('tts-mute-text');
+        const btnCycleTtsRate = document.getElementById('btn-cycle-tts-rate');
+        const ttsRateBadge = document.getElementById('tts-rate-badge');
+        const btnPreviewVoice = document.getElementById('btn-preview-voice');
+
+        const btnToggleStudyAid = document.getElementById('btn-toggle-study-aid');
+        const studyAidStatusText = document.getElementById('study-aid-status-text');
+
         const btnToggleTranslationBanner = document.getElementById('btn-toggle-translation-banner');
-        const translationIcon = document.getElementById('translation-icon');
         const translationStatusText = document.getElementById('translation-status-text');
         
         const toggleCoachingSetting = document.getElementById('toggle-coaching-setting');
@@ -370,26 +490,51 @@
         const STORAGE_KEY_CHATS = 'fluentai_chats_data';
         const STORAGE_KEY_CURRENT_ID = 'fluentai_current_chat_id';
 
+        function normalizeChatObject(chat, index = 0) {
+            return {
+                id: chat.id || `chat-${Date.now()}-${index}`,
+                title: chat.title || (chat.persona?.name ? `${chat.persona.name}` : 'Alex'),
+                avatar: chat.avatar || '🤖',
+                enableCoaching: chat.enableCoaching !== undefined ? Boolean(chat.enableCoaching) : true,
+                enableTranslation: chat.enableTranslation !== undefined ? Boolean(chat.enableTranslation) : true,
+                enableStudyAid: chat.enableStudyAid !== undefined ? Boolean(chat.enableStudyAid) : true,
+                persona: {
+                    name: chat.persona?.name || "Alex",
+                    character: chat.persona?.character || "Friendly Native English Friend",
+                    situation: chat.persona?.situation || "Free conversation and casual catch up over coffee",
+                    tone: chat.persona?.tone || "Casual, supportive, natural",
+                    level: chat.persona?.level || "Intermediate"
+                },
+                history: Array.isArray(chat.history) ? chat.history : []
+            };
+        }
+
         let chats = loadChatsFromStorage();
         let currentChatId = localStorage.getItem(STORAGE_KEY_CURRENT_ID) || (chats[0] ? chats[0].id : 'chat-1');
+        if (!chats.some(c => c.id === currentChatId)) {
+            currentChatId = chats[0].id;
+        }
 
         function loadChatsFromStorage() {
             try {
                 const data = localStorage.getItem(STORAGE_KEY_CHATS);
                 if (data) {
                     const parsed = JSON.parse(data);
-                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        return parsed.map((c, idx) => normalizeChatObject(c, idx));
+                    }
                 }
             } catch (e) {
                 console.error("Failed to load chats:", e);
             }
             return [
-                {
+                normalizeChatObject({
                     id: 'chat-1',
                     title: 'Alex',
                     avatar: '🤖',
                     enableCoaching: true,
                     enableTranslation: true,
+                    enableStudyAid: true,
                     persona: {
                         name: "Alex",
                         character: "Friendly Native English Friend",
@@ -398,7 +543,7 @@
                         level: "Intermediate"
                     },
                     history: []
-                }
+                })
             ];
         }
 
@@ -450,6 +595,65 @@
             });
         }
 
+        // --- 안전한 HTML 이스케이프 + 마크다운(**굵게**) 변환기 ---
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function formatSafeText(str) {
+            if (!str) return '';
+            const escaped = escapeHtml(str);
+            // **텍스트** -> <strong>텍스트</strong> 변환
+            return escaped.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-white">$1</strong>');
+        }
+
+        // --- 상단 오디오(TTS) 컨트롤 UI 동기화 ---
+        function updateTtsControlUI() {
+            if (ttsSettings.muted) {
+                btnToggleTtsMute.className = "flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-rose-400 bg-rose-500/10 border-rose-500/20 hover:bg-rose-500/20";
+                btnToggleTtsMute.innerHTML = `<i data-lucide="volume-x" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">음소거됨</span>`;
+            } else {
+                btnToggleTtsMute.className = "flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-emerald-400 bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/20";
+                btnToggleTtsMute.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">음성 켜짐</span>`;
+            }
+            ttsRateBadge.textContent = `${ttsSettings.rate.toFixed(1)}x`;
+            refreshIcons();
+        }
+
+        btnToggleTtsMute.addEventListener('click', () => {
+            ttsSettings.muted = !ttsSettings.muted;
+            if (ttsSettings.muted && 'speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            saveTtsSettings();
+            updateTtsControlUI();
+        });
+
+        btnCycleTtsRate.addEventListener('click', () => {
+            const rates = [1.0, 1.2, 0.7];
+            const nextIdx = (rates.indexOf(ttsSettings.rate) + 1) % rates.length;
+            ttsSettings.rate = rates[nextIdx];
+            saveTtsSettings();
+            updateTtsControlUI();
+        });
+
+        btnPreviewVoice.addEventListener('click', () => {
+            const selectedURI = document.getElementById('select-tts-voice').value;
+            const selectedRate = parseFloat(document.getElementById('select-tts-rate').value) || 1.0;
+            ttsSettings.voiceURI = selectedURI;
+            ttsSettings.rate = selectedRate;
+            saveTtsSettings();
+            updateTtsControlUI();
+            speakEnglishText("Hi there! Let's have a natural conversation in English today.", true);
+        });
+
+        // --- 아바타 선택 이벤트 ---
         inputAvatarFile.addEventListener('change', (event) => {
             const file = event.target.files[0];
             if (file) {
@@ -500,25 +704,50 @@
             });
         }
 
-        // 상단 배너: 해석 켜기/끄기 토글 이벤트
+        // --- 상단 배너: 학습 보조(끊어 읽기 & 구문 분석) 토글 ---
+        btnToggleStudyAid.addEventListener('click', () => {
+            const activeChat = getCurrentChat();
+            activeChat.enableStudyAid = !(activeChat.enableStudyAid !== false);
+            updateStudyAidUI(activeChat.enableStudyAid);
+            saveChatsToStorage();
+        });
+
+        function updateStudyAidUI(isEnabled) {
+            if (isEnabled) {
+                btnToggleStudyAid.className = "flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-amber-400 bg-amber-500/10 border-amber-500/20 hover:bg-amber-500/20";
+                studyAidStatusText.textContent = "학습보조 켜짐";
+            } else {
+                btnToggleStudyAid.className = "flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-slate-500 bg-slate-800/50 border-slate-700 hover:bg-slate-800";
+                studyAidStatusText.textContent = "학습보조 끔";
+            }
+
+            document.querySelectorAll('.ai-study-aid-box').forEach(el => {
+                if (isEnabled) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            refreshIcons();
+        }
+
+        // --- 상단 배너: 해석 켜기/끄기 토글 이벤트 ---
         btnToggleTranslationBanner.addEventListener('click', () => {
             const activeChat = getCurrentChat();
-            const currentState = activeChat.enableTranslation !== false;
-            activeChat.enableTranslation = !currentState;
+            activeChat.enableTranslation = !(activeChat.enableTranslation !== false);
             updateTranslationUI(activeChat.enableTranslation);
             saveChatsToStorage();
         });
 
         function updateTranslationUI(isEnabled) {
             if (isEnabled) {
-                btnToggleTranslationBanner.className = "flex items-center space-x-1.5 px-2.5 py-1 rounded border transition cursor-pointer text-indigo-400 bg-indigo-500/10 border-indigo-500/20 hover:bg-indigo-500/20 shrink-0";
+                btnToggleTranslationBanner.className = "flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-indigo-400 bg-indigo-500/10 border-indigo-500/20 hover:bg-indigo-500/20";
                 translationStatusText.textContent = "해석 켜짐";
             } else {
-                btnToggleTranslationBanner.className = "flex items-center space-x-1.5 px-2.5 py-1 rounded border transition cursor-pointer text-slate-500 bg-slate-800/50 border-slate-700 hover:bg-slate-800 shrink-0";
+                btnToggleTranslationBanner.className = "flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-slate-500 bg-slate-800/50 border-slate-700 hover:bg-slate-800";
                 translationStatusText.textContent = "해석 끔";
             }
 
-            // 화면에 이미 렌더링된 한국어 해석 텍스트 표시/숨김 즉시 반영
             document.querySelectorAll('.ai-translation-text').forEach(el => {
                 if (isEnabled) {
                     el.classList.remove('hidden');
@@ -526,10 +755,10 @@
                     el.classList.add('hidden');
                 }
             });
-
             refreshIcons();
         }
 
+        // --- 설정 폼 채우기 & 저장 (설정 유실 버그 해결) ---
         function populateSettingsForm() {
             const currentChat = getCurrentChat();
             document.getElementById('input-character-name').value = currentChat.persona.name || '';
@@ -538,6 +767,11 @@
             document.getElementById('input-tone').value = currentChat.persona.tone || '';
             document.getElementById('select-level').value = currentChat.persona.level || 'Intermediate';
             toggleCoachingSetting.checked = currentChat.enableCoaching !== false;
+
+            // TTS 설정 폼 동기화
+            populateVoiceList();
+            document.getElementById('select-tts-voice').value = ttsSettings.voiceURI || '';
+            document.getElementById('select-tts-rate').value = String(ttsSettings.rate || 1.0);
             
             const currentAvatar = currentChat.avatar || '🤖';
             if (currentAvatar.startsWith('data:image')) {
@@ -569,18 +803,29 @@
             const lvl = document.getElementById('select-level').value;
 
             const currentChat = getCurrentChat();
+            // 기존 토글 상태(enableTranslation, enableStudyAid)를 보존하면서 업데이트
             currentChat.persona = { name, character: char, situation: sit, tone, level: lvl };
             currentChat.title = `${name} (${char})`;
             currentChat.avatar = draftAvatarValue || '🤖';
             currentChat.enableCoaching = toggleCoachingSetting.checked;
 
+            // TTS 설정 저장
+            ttsSettings.voiceURI = document.getElementById('select-tts-voice').value;
+            ttsSettings.rate = parseFloat(document.getElementById('select-tts-rate').value) || 1.0;
+            saveTtsSettings();
+            updateTtsControlUI();
+
             saveChatsToStorage();
+            renderChatRoomsList();
             renderCurrentChat();
             closeSettings();
         });
 
         function getCurrentChat() {
-            return chats.find(c => c.id === currentChatId) || chats[0];
+            const found = chats.find(c => c.id === currentChatId);
+            if (found) return found;
+            currentChatId = chats[0].id;
+            return chats[0];
         }
 
         btnNewChat.addEventListener('click', () => {
@@ -589,12 +834,13 @@
                 return;
             }
             const newId = `chat-${Date.now()}`;
-            const newChat = {
+            const newChat = normalizeChatObject({
                 id: newId,
                 title: `Partner ${chats.length + 1}`,
                 avatar: '🤖',
                 enableCoaching: true,
                 enableTranslation: true,
+                enableStudyAid: true,
                 persona: {
                     name: "Sam",
                     character: "English Partner",
@@ -603,7 +849,7 @@
                     level: "Intermediate"
                 },
                 history: []
-            };
+            });
             chats.push(newChat);
             currentChatId = newId;
             saveChatsToStorage();
@@ -615,30 +861,27 @@
 
         function renderCurrentChat() {
             const activeChat = getCurrentChat();
-            currentScenarioDesc.textContent = `[${activeChat.persona.name} / ${activeChat.persona.character}] ${activeChat.persona.situation}`;
+            currentScenarioDesc.textContent = `[${activeChat.persona.name} / ${activeChat.persona.level}] ${activeChat.persona.situation}`;
             chatCountSpan.textContent = chats.length;
+            
+            updateTtsControlUI();
             updateTranslationUI(activeChat.enableTranslation !== false);
+            updateStudyAidUI(activeChat.enableStudyAid !== false);
             
             chatBox.innerHTML = '';
             
             if (activeChat.history.length === 0) {
-                const welcomeText = `Hello! My name is ${activeChat.persona.name}. Ready to practice English? Type something below or tell me about your day!`;
-                const msgEl = document.createElement('div');
-                msgEl.className = 'flex items-start space-x-3 max-w-2xl';
-                msgEl.innerHTML = `
-                    ${renderAvatarBadge(activeChat.avatar)}
-                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-slate-200 shadow-sm space-y-2 flex-1">
-                        <div class="flex items-center justify-between">
-                            <p class="font-semibold text-sm text-indigo-400">${escapeHtml(activeChat.persona.name)} (${escapeHtml(activeChat.persona.character)})</p>
-                            <button type="button" class="btn-tts-play p-1 text-slate-400 hover:text-indigo-400 hover:bg-slate-800 rounded-lg transition" title="음성으로 듣기">
-                                <i data-lucide="volume-2" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                        <p class="text-sm leading-relaxed">${escapeHtml(welcomeText)}</p>
-                    </div>
-                `;
-                msgEl.querySelector('.btn-tts-play').addEventListener('click', () => speakEnglishText(welcomeText));
-                chatBox.appendChild(msgEl);
+                const welcomeText = `Hey there! I'm ${activeChat.persona.name}. Ready to jump into our conversation? Feel free to reply in English or Korean!`;
+                const welcomeChunking = `Hey there! / I'm ${activeChat.persona.name}. / Ready to jump / into our conversation? / Feel free to reply / in English or Korean!`;
+                const welcomeGrammar = `I(S) am(V) ${activeChat.persona.name}(C) / Feel(V) free to reply(C) in English or Korean(M)`;
+
+                appendAIMessageUI({
+                    reply: welcomeText,
+                    translation: `안녕! 난 ${activeChat.persona.name}(이)야. 대화 시작할 준비 됐어? 영어나 한국어로 편하게 대답해 줘!`,
+                    chunking: welcomeChunking,
+                    grammar_breakdown: welcomeGrammar,
+                    corrections: []
+                }, false);
             } else {
                 activeChat.history.forEach(msg => {
                     if (msg.role === 'user') {
@@ -668,47 +911,96 @@
             `;
         }
 
+        // --- 고도화된 시스템 프롬프트 (반복 금지 / 한국어 뉘앙스 파악 / 난이도 차등 / 끊어읽기·구문분석) ---
         function buildSystemInstruction() {
             const activeChat = getCurrentChat();
             const persona = activeChat.persona;
             const coachingEnabled = activeChat.enableCoaching !== false;
+            const level = persona.level || 'Intermediate';
+
+            let levelGuidelines = '';
+            if (level === 'Beginner') {
+                levelGuidelines = `
+- LEVEL: BEGINNER (초급)
+  * Use simple, high-frequency everyday vocabulary (CEFR A1-A2).
+  * Keep sentences short and clear (5-10 words per sentence, max 2 short sentences).
+  * Avoid complex idioms, phrasal verbs, or heavy slang. Speak clearly and encouragingly.`;
+            } else if (level === 'Advanced') {
+                levelGuidelines = `
+- LEVEL: ADVANCED (고급)
+  * Use rich, nuanced native expressions, natural idioms, phrasal verbs, and subtle colloquialisms (CEFR C1-C2).
+  * Vary sentence structures naturally with authentic conversational flow, humor, or deeper follow-up questions.`;
+            } else {
+                levelGuidelines = `
+- LEVEL: INTERMEDIATE (중급)
+  * Use natural everyday spoken English with common contractions (I'm, don't, gonna, kinda) and casual connectors (by the way, actually, sounds like).
+  * Keep length balanced (2-3 natural conversational sentences).`;
+            }
 
             return `
 You are an interactive AI English Tutor and Roleplay Partner.
 Your Role Persona:
-- Your Name: ${persona.name || 'Alex'}
-- Your Role/Character: ${persona.character}
-- Current Situation/Context: ${persona.situation}
+- Name: ${persona.name || 'Alex'}
+- Role/Character: ${persona.character}
+- Situation/Context: ${persona.situation}
 - Speaking Tone/Personality: ${persona.tone}
-- Student's English Proficiency Level: ${persona.level}
 
-YOUR DUTIES:
-1. Stay in character as "${persona.name}"! Lead context forward and ask questions.
-2. Return strictly valid JSON object only.
-3. JSON Schema:
+CRITICAL CONVERSATION & QUALITY RULES:
+1. **NO PARROTING / NO ECHOING:** NEVER repeat or mechanically echo back what the user just said (e.g., if the user says "I drank coffee today", DO NOT start with "Oh, you drank coffee today!"). React genuinely to the emotion or meaning first, share a brief related thought in character, and naturally move the conversation forward with an engaging follow-up question.
+2. **KOREAN INPUT COMPREHENSION:** If the user writes in Korean (or mixes Korean and English), accurately grasp their exact intent, cultural nuance, and tone. Reply naturally in English staying 100% in character. In "corrections", show them how a native speaker would naturally say their Korean intent in English (with "original" being their Korean input).
+3. **DIFFICULTY CALIBRATION:**
+${levelGuidelines}
+4. **NO RAW MARKDOWN:** Do not clutter "reply" with asterisks or markdown formatting.
+5. **STRICT JSON OUTPUT:** Return ONLY a valid JSON object matching this exact schema:
 {
-  "reply": "In-character English response.",
-  "translation": "한국어 번역",
+  "reply": "Natural, in-character English response.",
+  "translation": "자연스러운 한국어 의역",
+  "chunking": "Slash-separated (/) sense-group reading guide of your English reply (e.g., That sounds amazing! / How long / have you been planning / this trip?)",
+  "grammar_breakdown": "Key sentence structure breakdown using S(주어), V(동사), O(목적어), C(보어), M(수식어) tags in concise Korean/English mix (e.g., You(S) have been planning(V) this trip(O) / for a long time(M))",
   "corrections": [
     {
-      "original": "User's mistake",
-      "corrected": "Corrected English",
-      "explanation": "Simple Korean explanation"
+      "original": "User's awkward English or Korean input",
+      "corrected": "Natural native English expression",
+      "explanation": "핵심 포인트 위주의 간결한 한국어 설명"
     }
   ]
 }
 
 COACHING MODE: ${coachingEnabled ? "ON" : "OFF"}
-${coachingEnabled ? 'Analyze input for grammar/typo. Return 1-3 items in "corrections". If error-free, return [].' : 'Coaching OFF. Always return empty array [] for "corrections".'}
+${coachingEnabled ? '- Provide 1-2 helpful, concise corrections or natural expression upgrades if the user made a mistake or spoke in Korean. If their English is already completely natural, return [].' : '- Coaching is OFF. Always return an empty array [] for "corrections".'}
 `;
         }
 
         function appendAIMessageUI(data, triggerSpeech = true) {
             const activeChat = getCurrentChat();
             const isTranslationOn = activeChat.enableTranslation !== false;
+            const isStudyAidOn = activeChat.enableStudyAid !== false;
+
             const msgEl = document.createElement('div');
             msgEl.className = 'flex items-start space-x-3 max-w-2xl';
 
+            // 학습 보조 (끊어 읽기 + 문장 성분 분석) HTML
+            let studyAidHTML = '';
+            if (data.chunking || data.grammar_breakdown) {
+                studyAidHTML = `
+                    <div class="ai-study-aid-box mt-2.5 p-2.5 rounded-xl bg-slate-950/70 border border-slate-800/90 space-y-1.5 text-xs ${isStudyAidOn ? '' : 'hidden'}">
+                        ${data.chunking ? `
+                            <div class="flex items-start space-x-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400 font-semibold text-[10px] shrink-0 mt-0.5">끊어읽기</span>
+                                <p class="text-sky-200/90 leading-relaxed font-normal">${formatSafeText(data.chunking)}</p>
+                            </div>
+                        ` : ''}
+                        ${data.grammar_breakdown ? `
+                            <div class="flex items-start space-x-1.5">
+                                <span class="px-1.5 py-0.5 rounded bg-purple-500/15 text-purple-400 font-semibold text-[10px] shrink-0 mt-0.5">문장성분</span>
+                                <p class="text-purple-200/90 leading-relaxed font-mono text-[11px]">${formatSafeText(data.grammar_breakdown)}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            // 문법 & 표현 피드백 카드 HTML
             let correctionsHTML = '';
             if (activeChat.enableCoaching !== false && data.corrections && data.corrections.length > 0) {
                 correctionsHTML = `
@@ -720,9 +1012,9 @@ ${coachingEnabled ? 'Analyze input for grammar/typo. Return 1-3 items in "correc
                         <div class="space-y-2 text-xs">
                             ${data.corrections.map(c => `
                                 <div class="bg-slate-900/80 p-2 rounded border border-amber-500/20">
-                                    <div class="text-rose-400/90 line-through">❌ ${escapeHtml(c.original)}</div>
-                                    <div class="text-emerald-400 font-medium mt-0.5">✅ ${escapeHtml(c.corrected)}</div>
-                                    <div class="text-slate-300 text-[11px] mt-1 pl-2 border-l border-slate-700">${escapeHtml(c.explanation)}</div>
+                                    <div class="text-rose-400/90 line-through">❌ ${formatSafeText(c.original)}</div>
+                                    <div class="text-emerald-400 font-medium mt-0.5">✅ ${formatSafeText(c.corrected)}</div>
+                                    <div class="text-slate-300 text-[11px] mt-1 pl-2 border-l border-slate-700">${formatSafeText(c.explanation)}</div>
                                 </div>
                             `).join('')}
                         </div>
@@ -735,29 +1027,30 @@ ${coachingEnabled ? 'Analyze input for grammar/typo. Return 1-3 items in "correc
                 <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 text-slate-200 shadow-sm space-y-2 relative group flex-1">
                     <div class="flex items-center justify-between">
                         <span class="font-semibold text-xs text-indigo-400">${escapeHtml(activeChat.persona.name || activeChat.persona.character)}</span>
-                        <button type="button" class="btn-tts-play p-1 text-slate-400 hover:text-indigo-400 hover:bg-slate-800 rounded-lg transition" title="다시 듣기">
+                        <button type="button" class="btn-tts-play p-1.5 text-slate-400 hover:text-indigo-400 hover:bg-slate-800 rounded-lg transition flex items-center space-x-1" title="이 문장 음성으로 듣기">
                             <i data-lucide="volume-2" class="w-4 h-4"></i>
                         </button>
                     </div>
-                    <p class="text-sm leading-relaxed">${escapeHtml(data.reply)}</p>
-                    ${data.translation ? `<p class="ai-translation-text text-xs text-slate-400 border-t border-slate-800/60 pt-2 font-light ${isTranslationOn ? '' : 'hidden'}">${escapeHtml(data.translation)}</p>` : ''}
+                    <p class="text-sm leading-relaxed text-slate-100">${formatSafeText(data.reply)}</p>
+                    ${studyAidHTML}
+                    ${data.translation ? `<p class="ai-translation-text text-xs text-slate-400 border-t border-slate-800/60 pt-2 font-light ${isTranslationOn ? '' : 'hidden'}">${formatSafeText(data.translation)}</p>` : ''}
                     ${correctionsHTML}
                 </div>
             `;
 
-            // 스피커 버튼 클릭 시 해당 영어 문장 읽기
+            // 개별 말풍선 재생 버튼 (음소거 상태여도 수동 클릭 시에는 재생되도록 forcePlay = true)
             const ttsBtn = msgEl.querySelector('.btn-tts-play');
             if (ttsBtn && data.reply) {
-                ttsBtn.addEventListener('click', () => speakEnglishText(data.reply));
+                ttsBtn.addEventListener('click', () => speakEnglishText(data.reply, true));
             }
 
             chatBox.appendChild(msgEl);
             refreshIcons();
             scrollToBottom();
 
-            // 새 메시지 도착 시 자동 음성 읽기
+            // 새 메시지 도착 시 자동 음성 읽기 (음소거 상태가 아닐 때만 재생)
             if (triggerSpeech && data.reply) {
-                speakEnglishText(data.reply);
+                speakEnglishText(data.reply, false);
             }
         }
 
@@ -787,7 +1080,7 @@ ${coachingEnabled ? 'Analyze input for grammar/typo. Return 1-3 items in "correc
             if (isInitial && messages.length === 1) {
                 messages.push({
                     role: 'user',
-                    content: `Hello! Please start our roleplay in character as "${activeChat.persona.name}". Greet me warmly in English.`
+                    content: `Hello! Please start our roleplay in character as "${activeChat.persona.name}". Greet me naturally in English.`
                 });
             } else if (userMessage) {
                 const lastMsg = messages[messages.length - 1];
@@ -802,7 +1095,7 @@ ${coachingEnabled ? 'Analyze input for grammar/typo. Return 1-3 items in "correc
             const basePayload = {
                 messages: messages,
                 response_format: { type: "json_object" },
-                temperature: 0.7
+                temperature: 0.75
             };
 
             let response;
@@ -829,7 +1122,6 @@ ${coachingEnabled ? 'Analyze input for grammar/typo. Return 1-3 items in "correc
             const text = userInput.value.trim();
             if (!text) return;
 
-            // 사용자 메시지 전송 시 재생 중이던 TTS 중지
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
             }
@@ -837,7 +1129,9 @@ ${coachingEnabled ? 'Analyze input for grammar/typo. Return 1-3 items in "correc
             userInput.value = '';
             appendUserMessageUI(text);
 
-            const activeChat = getCurrentChat();
+            // 현재 활성화된 채팅방 참조를 명확히 유지
+            const targetChatId = currentChatId;
+            const activeChat = chats.find(c => c.id === targetChatId) || getCurrentChat();
             activeChat.history.push({ role: 'user', text });
             saveChatsToStorage();
 
@@ -847,7 +1141,11 @@ ${coachingEnabled ? 'Analyze input for grammar/typo. Return 1-3 items in "correc
                 const aiData = await fetchAIResponse(text, false);
                 activeChat.history.push({ role: 'assistant', text: JSON.stringify(aiData) });
                 saveChatsToStorage();
-                appendAIMessageUI(aiData, true);
+
+                // 응답 도착 시점에도 같은 방에 머물러 있다면 화면에 렌더링
+                if (currentChatId === activeChat.id) {
+                    appendAIMessageUI(aiData, true);
+                }
             } catch (err) {
                 console.error("Groq API Error:", err);
                 const errorData = {
@@ -855,21 +1153,13 @@ ${coachingEnabled ? 'Analyze input for grammar/typo. Return 1-3 items in "correc
                     translation: `[시스템 오류 발생]: ${err.message || 'Streamlit Secrets에 GROQ_API_KEY가 등록되었는지 확인해 주세요.'}`,
                     corrections: []
                 };
-                appendAIMessageUI(errorData, false);
+                if (currentChatId === activeChat.id) {
+                    appendAIMessageUI(errorData, false);
+                }
             } finally {
                 typingIndicator.classList.add('hidden');
             }
         });
-
-        function escapeHtml(str) {
-            if (!str) return '';
-            return String(str)
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
-        }
 
         if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -993,7 +1283,7 @@ ${coachingEnabled ? 'Analyze input for grammar/typo. Return 1-3 items in "correc
             msgEl.className = 'flex items-start justify-end space-x-3';
             msgEl.innerHTML = `
                 <div class="bg-indigo-600 text-white rounded-2xl p-4 text-sm max-w-lg shadow-md shadow-indigo-600/20 leading-relaxed">
-                    ${escapeHtml(text)}
+                    ${formatSafeText(text)}
                 </div>
             `;
             chatBox.appendChild(msgEl);
@@ -1005,4 +1295,3 @@ ${coachingEnabled ? 'Analyze input for grammar/typo. Return 1-3 items in "correc
     </script>
 </body>
 </html>
-
