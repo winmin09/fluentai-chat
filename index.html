@@ -152,7 +152,7 @@
                     <div class="p-3 bg-slate-800/60 rounded-xl border border-slate-700/80 flex items-center justify-between">
                         <div>
                             <div class="text-xs font-semibold text-slate-200">문법 & 표현 피드백 코칭</div>
-                            <div class="text-[10px] text-slate-400">실시간 피드백 카드를 표시합니다</div>
+                            <div class="text-[10px] text-slate-400">실시간 문법 교정 및 원어민 추천 표현 카드 표시</div>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" id="toggle-coaching-setting" class="sr-only peer" checked>
@@ -268,7 +268,7 @@
 
                 <div id="typing-indicator" class="hidden px-6 py-2 flex items-center space-x-2 text-xs text-slate-400 shrink-0">
                     <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-indigo-400"></i>
-                    <span id="typing-text">상대방이 답변 및 피드백을 작성 중입니다...</span>
+                    <span id="typing-text">상대방이 답변 및 문법 피드백을 작성 중입니다...</span>
                 </div>
 
                 <div id="input-container-box" class="p-4 border-t border-slate-800 bg-slate-900/80 backdrop-blur-md shrink-0">
@@ -422,7 +422,6 @@
 
             window.speechSynthesis.cancel();
 
-            // 마크다운 별표(*) 제거 후 읽기
             const cleanText = String(text).replace(/\*\*/g, '').replace(/\*/g, '').trim();
             if (!cleanText) return;
 
@@ -459,7 +458,6 @@
         const btnApplySettings = document.getElementById('btn-apply-settings');
         
         const btnToggleTtsMute = document.getElementById('btn-toggle-tts-mute');
-        const ttsMuteText = document.getElementById('tts-mute-text');
         const btnCycleTtsRate = document.getElementById('btn-cycle-tts-rate');
         const ttsRateBadge = document.getElementById('tts-rate-badge');
         const btnPreviewVoice = document.getElementById('btn-preview-voice');
@@ -595,7 +593,6 @@
             });
         }
 
-        // --- 안전한 HTML 이스케이프 + 마크다운(**굵게**) 변환기 ---
         function escapeHtml(str) {
             if (!str) return '';
             return String(str)
@@ -609,7 +606,6 @@
         function formatSafeText(str) {
             if (!str) return '';
             const escaped = escapeHtml(str);
-            // **텍스트** -> <strong>텍스트</strong> 변환
             return escaped.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-white">$1</strong>');
         }
 
@@ -758,7 +754,7 @@
             refreshIcons();
         }
 
-        // --- 설정 폼 채우기 & 저장 (설정 유실 버그 해결) ---
+        // --- 설정 폼 채우기 & 저장 ---
         function populateSettingsForm() {
             const currentChat = getCurrentChat();
             document.getElementById('input-character-name').value = currentChat.persona.name || '';
@@ -768,7 +764,6 @@
             document.getElementById('select-level').value = currentChat.persona.level || 'Intermediate';
             toggleCoachingSetting.checked = currentChat.enableCoaching !== false;
 
-            // TTS 설정 폼 동기화
             populateVoiceList();
             document.getElementById('select-tts-voice').value = ttsSettings.voiceURI || '';
             document.getElementById('select-tts-rate').value = String(ttsSettings.rate || 1.0);
@@ -803,13 +798,11 @@
             const lvl = document.getElementById('select-level').value;
 
             const currentChat = getCurrentChat();
-            // 기존 토글 상태(enableTranslation, enableStudyAid)를 보존하면서 업데이트
             currentChat.persona = { name, character: char, situation: sit, tone, level: lvl };
             currentChat.title = `${name} (${char})`;
             currentChat.avatar = draftAvatarValue || '🤖';
             currentChat.enableCoaching = toggleCoachingSetting.checked;
 
-            // TTS 설정 저장
             ttsSettings.voiceURI = document.getElementById('select-tts-voice').value;
             ttsSettings.rate = parseFloat(document.getElementById('select-tts-rate').value) || 1.0;
             saveTtsSettings();
@@ -880,7 +873,14 @@
                     translation: `안녕! 난 ${activeChat.persona.name}(이)야. 대화 시작할 준비 됐어? 영어나 한국어로 편하게 대답해 줘!`,
                     chunking: welcomeChunking,
                     grammar_breakdown: welcomeGrammar,
-                    corrections: []
+                    corrections: activeChat.enableCoaching !== false ? [
+                        {
+                            type: "코칭 가이드",
+                            original: "I want practice English with you.",
+                            corrected: "I'd love to practice my English with you!",
+                            explanation: "want 대신 I'd love to를 쓰면 훨씬 자연스럽고, practice 뒤에 소유격(my)을 붙이면 회화 느낌이 살아납니다."
+                        }
+                    ] : []
                 }, false);
             } else {
                 activeChat.history.forEach(msg => {
@@ -911,7 +911,7 @@
             `;
         }
 
-        // --- 고도화된 시스템 프롬프트 (반복 금지 / 한국어 뉘앙스 파악 / 난이도 차등 / 끊어읽기·구문분석) ---
+        // --- 시스템 프롬프트 (문법 교정 & 원어민 표현 추천 강제 출력 포함) ---
         function buildSystemInstruction() {
             const activeChat = getCurrentChat();
             const persona = activeChat.persona;
@@ -947,7 +947,7 @@ Your Role Persona:
 
 CRITICAL CONVERSATION & QUALITY RULES:
 1. **NO PARROTING / NO ECHOING:** NEVER repeat or mechanically echo back what the user just said (e.g., if the user says "I drank coffee today", DO NOT start with "Oh, you drank coffee today!"). React genuinely to the emotion or meaning first, share a brief related thought in character, and naturally move the conversation forward with an engaging follow-up question.
-2. **KOREAN INPUT COMPREHENSION:** If the user writes in Korean (or mixes Korean and English), accurately grasp their exact intent, cultural nuance, and tone. Reply naturally in English staying 100% in character. In "corrections", show them how a native speaker would naturally say their Korean intent in English (with "original" being their Korean input).
+2. **KOREAN INPUT COMPREHENSION:** If the user writes in Korean (or mixes Korean and English), accurately grasp their exact intent, cultural nuance, and tone. Reply naturally in English staying 100% in character. In "corrections", show them how a native speaker would naturally express their Korean message in English.
 3. **DIFFICULTY CALIBRATION:**
 ${levelGuidelines}
 4. **NO RAW MARKDOWN:** Do not clutter "reply" with asterisks or markdown formatting.
@@ -955,19 +955,23 @@ ${levelGuidelines}
 {
   "reply": "Natural, in-character English response.",
   "translation": "자연스러운 한국어 의역",
-  "chunking": "Slash-separated (/) sense-group reading guide of your English reply (e.g., That sounds amazing! / How long / have you been planning / this trip?)",
-  "grammar_breakdown": "Key sentence structure breakdown using S(주어), V(동사), O(목적어), C(보어), M(수식어) tags in concise Korean/English mix (e.g., You(S) have been planning(V) this trip(O) / for a long time(M))",
+  "chunking": "Slash-separated (/) sense-group reading guide of your English reply",
+  "grammar_breakdown": "Key sentence structure breakdown using S(주어), V(동사), O(목적어), C(보어), M(수식어) tags",
   "corrections": [
     {
-      "original": "User's awkward English or Korean input",
-      "corrected": "Natural native English expression",
-      "explanation": "핵심 포인트 위주의 간결한 한국어 설명"
+      "type": "문법 교정 OR 원어민 추천 표현",
+      "original": "User's exact input sentence",
+      "corrected": "Corrected or more natural native English expression",
+      "explanation": "구체적인 문법 이유 또는 뉘앙스 차이에 대한 친절한 한국어 설명"
     }
   ]
 }
 
 COACHING MODE: ${coachingEnabled ? "ON" : "OFF"}
-${coachingEnabled ? '- Provide 1-2 helpful, concise corrections or natural expression upgrades if the user made a mistake or spoke in Korean. If their English is already completely natural, return [].' : '- Coaching is OFF. Always return an empty array [] for "corrections".'}
+${coachingEnabled ? `- Coaching is ON: You MUST ALWAYS include 1 to 2 items in the "corrections" array for EVERY user message (NEVER return an empty array!).
+  * If the user made any grammar, tense, article, preposition, or phrasing error, fix it with type "문법 교정".
+  * Even if the user's English is grammatically correct, upgrade their phrasing to a more natural, native-like expression suited to the situation with type "원어민 추천 표현".
+  * If the user wrote in Korean, translate their intent into natural native English with type "원어민 추천 표현".` : '- Coaching is OFF. Always return an empty array [] for "corrections".'}
 `;
         }
 
@@ -1002,19 +1006,23 @@ ${coachingEnabled ? '- Provide 1-2 helpful, concise corrections or natural expre
 
             // 문법 & 표현 피드백 카드 HTML
             let correctionsHTML = '';
-            if (activeChat.enableCoaching !== false && data.corrections && data.corrections.length > 0) {
+            const correctionsList = Array.isArray(data.corrections) ? data.corrections : [];
+            if (activeChat.enableCoaching !== false && correctionsList.length > 0) {
                 correctionsHTML = `
                     <div class="mt-3 pt-3 border-t border-slate-800 bg-amber-500/10 -mx-4 -mb-4 p-3.5 rounded-b-2xl border-l-2 border-amber-500 space-y-2">
-                        <div class="flex items-center space-x-1.5 text-xs font-semibold text-amber-400">
-                            <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
-                            <span>Grammar & Expression Coaching</span>
+                        <div class="flex items-center justify-between text-xs font-semibold text-amber-400">
+                            <div class="flex items-center space-x-1.5">
+                                <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                                <span>Grammar & Expression Coaching</span>
+                            </div>
                         </div>
                         <div class="space-y-2 text-xs">
-                            ${data.corrections.map(c => `
-                                <div class="bg-slate-900/80 p-2 rounded border border-amber-500/20">
+                            ${correctionsList.map(c => `
+                                <div class="bg-slate-900/80 p-2.5 rounded-lg border border-amber-500/20 space-y-1">
+                                    ${c.type ? `<span class="inline-block px-1.5 py-0.5 text-[10px] font-semibold rounded bg-amber-500/20 text-amber-300 mb-0.5">${escapeHtml(c.type)}</span>` : ''}
                                     <div class="text-rose-400/90 line-through">❌ ${formatSafeText(c.original)}</div>
-                                    <div class="text-emerald-400 font-medium mt-0.5">✅ ${formatSafeText(c.corrected)}</div>
-                                    <div class="text-slate-300 text-[11px] mt-1 pl-2 border-l border-slate-700">${formatSafeText(c.explanation)}</div>
+                                    <div class="text-emerald-400 font-medium">✅ ${formatSafeText(c.corrected)}</div>
+                                    <div class="text-slate-300 text-[11px] mt-1 pl-2 border-l border-slate-700 leading-relaxed">${formatSafeText(c.explanation)}</div>
                                 </div>
                             `).join('')}
                         </div>
@@ -1038,7 +1046,6 @@ ${coachingEnabled ? '- Provide 1-2 helpful, concise corrections or natural expre
                 </div>
             `;
 
-            // 개별 말풍선 재생 버튼 (음소거 상태여도 수동 클릭 시에는 재생되도록 forcePlay = true)
             const ttsBtn = msgEl.querySelector('.btn-tts-play');
             if (ttsBtn && data.reply) {
                 ttsBtn.addEventListener('click', () => speakEnglishText(data.reply, true));
@@ -1048,7 +1055,6 @@ ${coachingEnabled ? '- Provide 1-2 helpful, concise corrections or natural expre
             refreshIcons();
             scrollToBottom();
 
-            // 새 메시지 도착 시 자동 음성 읽기 (음소거 상태가 아닐 때만 재생)
             if (triggerSpeech && data.reply) {
                 speakEnglishText(data.reply, false);
             }
@@ -1129,7 +1135,6 @@ ${coachingEnabled ? '- Provide 1-2 helpful, concise corrections or natural expre
             userInput.value = '';
             appendUserMessageUI(text);
 
-            // 현재 활성화된 채팅방 참조를 명확히 유지
             const targetChatId = currentChatId;
             const activeChat = chats.find(c => c.id === targetChatId) || getCurrentChat();
             activeChat.history.push({ role: 'user', text });
@@ -1142,7 +1147,6 @@ ${coachingEnabled ? '- Provide 1-2 helpful, concise corrections or natural expre
                 activeChat.history.push({ role: 'assistant', text: JSON.stringify(aiData) });
                 saveChatsToStorage();
 
-                // 응답 도착 시점에도 같은 방에 머물러 있다면 화면에 렌더링
                 if (currentChatId === activeChat.id) {
                     appendAIMessageUI(aiData, true);
                 }
