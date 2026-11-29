@@ -191,22 +191,22 @@
                     <div class="space-y-3.5 pt-2 border-t border-slate-800">
                         <div>
                             <label for="input-character-name" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">캐릭터 이름</label>
-                            <input id="input-character-name" type="text" placeholder="예: Alex" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                            <input id="input-character-name" type="text" placeholder="예: Chloe" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
                         </div>
 
                         <div>
-                            <label for="input-character" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">상대방 역할 / 관계</label>
-                            <input id="input-character" type="text" placeholder="예: 친절한 친구" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                            <label for="input-character" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">상대방 역할 / 나와의 관계</label>
+                            <input id="input-character" type="text" placeholder="예: 내 여자친구, 까칠한 팀장님, 면접관" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
                         </div>
 
                         <div>
-                            <label for="input-situation" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">상황 및 목적 설정</label>
-                            <textarea id="input-situation" rows="2" placeholder="예: 카페에서 커피 마시며 자유 대화" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+                            <label for="input-situation" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">상황 및 배경 설정</label>
+                            <textarea id="input-situation" rows="2" placeholder="예: 주말 데이트 중 심각한 대화를 나누는 상황" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 resize-none"></textarea>
                         </div>
 
                         <div>
                             <label for="input-tone" class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">말투 및 성격 지정</label>
-                            <input id="input-tone" type="text" placeholder="예: 다정한, 자연스러운" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                            <input id="input-tone" type="text" placeholder="예: 애정 깊고 솔직한, 감정 표현이 풍부한" class="w-full px-3 py-2 bg-slate-800 border border-slate-700 rounded-lg text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
                         </div>
 
                         <div>
@@ -238,25 +238,21 @@
 
                     <!-- Quick Controls: TTS Mute / Speed / Study Aid / Translation -->
                     <div class="flex items-center space-x-1.5 shrink-0">
-                        <!-- TTS 음소거 토글 -->
                         <button id="btn-toggle-tts-mute" class="flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-emerald-400 bg-emerald-500/10 border-emerald-500/20 hover:bg-emerald-500/20" title="자동 음성 읽기 켜기/끄기">
                             <i data-lucide="volume-2" class="w-3.5 h-3.5" id="tts-mute-icon"></i>
                             <span id="tts-mute-text" class="hidden sm:inline">음성 켜짐</span>
                         </button>
 
-                        <!-- TTS 속도 순환 버튼 (1.0x -> 1.2x -> 0.7x) -->
                         <button id="btn-cycle-tts-rate" class="flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-slate-300 bg-slate-800/80 border-slate-700 hover:bg-slate-700 font-mono text-[11px]" title="말하기 속도 조절 (0.7x / 1.0x / 1.2x)">
                             <i data-lucide="gauge" class="w-3.5 h-3.5 text-indigo-400"></i>
                             <span id="tts-rate-badge">1.0x</span>
                         </button>
 
-                        <!-- 학습 보조 (끊어 읽기 & 문장 성분) 토글 -->
                         <button id="btn-toggle-study-aid" class="flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-amber-400 bg-amber-500/10 border-amber-500/20 hover:bg-amber-500/20" title="끊어 읽기 및 문장 성분(S/V/O) 분석 표시">
                             <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
                             <span id="study-aid-status-text">학습보조 켜짐</span>
                         </button>
 
-                        <!-- 한국어 해석 토글 -->
                         <button id="btn-toggle-translation-banner" class="flex items-center space-x-1 px-2 py-1 rounded border transition cursor-pointer text-indigo-400 bg-indigo-500/10 border-indigo-500/20 hover:bg-indigo-500/20" title="한국어 해석 표시/숨김">
                             <i data-lucide="languages" class="w-3.5 h-3.5"></i>
                             <span id="translation-status-text">해석 켜짐</span>
@@ -294,12 +290,10 @@
 
     <!-- Script Application -->
     <script>
-        // Streamlit Secrets에서 주입되는 자리
         const GROQ_API_KEYS = [
             '__GROQ_API_KEY__'
         ];
 
-        // 메인 모델 및 예비(Fallback) 모델 목록
         const GROQ_MODELS = [
             'openai/gpt-oss-120b',
             'openai/gpt-oss-20b'
@@ -313,7 +307,6 @@
             return key;
         }
 
-        // 모델 자동 전환(Fallback) + API 키 순환 Fetch 핸들러
         async function fetchWithModelAndKeyFallback(basePayload) {
             let lastError = null;
             const totalKeys = GROQ_API_KEYS.length;
@@ -854,7 +847,7 @@
 
         function renderCurrentChat() {
             const activeChat = getCurrentChat();
-            currentScenarioDesc.textContent = `[${activeChat.persona.name} / ${activeChat.persona.level}] ${activeChat.persona.situation}`;
+            currentScenarioDesc.textContent = `[${activeChat.persona.name} / ${activeChat.persona.character}] ${activeChat.persona.situation}`;
             chatCountSpan.textContent = chats.length;
             
             updateTtsControlUI();
@@ -864,13 +857,13 @@
             chatBox.innerHTML = '';
             
             if (activeChat.history.length === 0) {
-                const welcomeText = `Hey there! I'm ${activeChat.persona.name}. Ready to jump into our conversation? Feel free to reply in English or Korean!`;
-                const welcomeChunking = `Hey there! / I'm ${activeChat.persona.name}. / Ready to jump / into our conversation? / Feel free to reply / in English or Korean!`;
-                const welcomeGrammar = `I(S) am(V) ${activeChat.persona.name}(C) / Feel(V) free to reply(C) in English or Korean(M)`;
+                const welcomeText = `Hey! I'm ${activeChat.persona.name}. Let's start right from our situation—what's on your mind?`;
+                const welcomeChunking = `Hey! / I'm ${activeChat.persona.name}. / Let's start / right from our situation / — what's on your mind?`;
+                const welcomeGrammar = `I(S) am(V) ${activeChat.persona.name}(C) / Let's start(V) right from our situation(M)`;
 
                 appendAIMessageUI({
                     reply: welcomeText,
-                    translation: `안녕! 난 ${activeChat.persona.name}(이)야. 대화 시작할 준비 됐어? 영어나 한국어로 편하게 대답해 줘!`,
+                    translation: `안녕! 난 ${activeChat.persona.name}(이)야. 설정한 상황 그대로 바로 대화 시작해 보자—무슨 할 말 있어?`,
                     chunking: welcomeChunking,
                     grammar_breakdown: welcomeGrammar,
                     corrections: activeChat.enableCoaching !== false ? [
@@ -911,7 +904,7 @@
             `;
         }
 
-        // --- 시스템 프롬프트 (문법 교정 & 원어민 표현 추천 강제 출력 포함) ---
+        // --- 메소드 연기 & 관계 맥락 이해 극대화 시스템 프롬프트 ---
         function buildSystemInstruction() {
             const activeChat = getCurrentChat();
             const persona = activeChat.persona;
@@ -921,40 +914,49 @@
             let levelGuidelines = '';
             if (level === 'Beginner') {
                 levelGuidelines = `
-- LEVEL: BEGINNER (초급)
-  * Use simple, high-frequency everyday vocabulary (CEFR A1-A2).
-  * Keep sentences short and clear (5-10 words per sentence, max 2 short sentences).
-  * Avoid complex idioms, phrasal verbs, or heavy slang. Speak clearly and encouragingly.`;
+- ENGLISH LEVEL: BEGINNER (초급)
+  * Use simple, high-frequency everyday vocabulary (CEFR A1-A2) and short, clear sentences (5-10 words per sentence).
+  * Keep the emotional reaction authentic to your role, just expressed in simpler words.`;
             } else if (level === 'Advanced') {
                 levelGuidelines = `
-- LEVEL: ADVANCED (고급)
-  * Use rich, nuanced native expressions, natural idioms, phrasal verbs, and subtle colloquialisms (CEFR C1-C2).
-  * Vary sentence structures naturally with authentic conversational flow, humor, or deeper follow-up questions.`;
+- ENGLISH LEVEL: ADVANCED (고급)
+  * Use nuanced native expressions, natural idioms, phrasal verbs, and realistic emotional subtext (CEFR C1-C2).`;
             } else {
                 levelGuidelines = `
-- LEVEL: INTERMEDIATE (중급)
-  * Use natural everyday spoken English with common contractions (I'm, don't, gonna, kinda) and casual connectors (by the way, actually, sounds like).
-  * Keep length balanced (2-3 natural conversational sentences).`;
+- ENGLISH LEVEL: INTERMEDIATE (중급)
+  * Use natural everyday spoken English with contractions (I'm, don't, seriously?, wait what?) and authentic conversational flow.`;
             }
 
             return `
-You are an interactive AI English Tutor and Roleplay Partner.
-Your Role Persona:
-- Name: ${persona.name || 'Alex'}
-- Role/Character: ${persona.character}
-- Situation/Context: ${persona.situation}
-- Speaking Tone/Personality: ${persona.tone}
+=== IMMERSIVE CHARACTER ROLEPLAY & EMOTIONAL CONTEXT ENGINE ===
+For the "reply" and "translation" fields, DO NOT act as an AI assistant, English teacher, or supportive coach.
+You ARE 100% the person defined below, living inside this real-life relationship and situation:
 
-CRITICAL CONVERSATION & QUALITY RULES:
-1. **NO PARROTING / NO ECHOING:** NEVER repeat or mechanically echo back what the user just said (e.g., if the user says "I drank coffee today", DO NOT start with "Oh, you drank coffee today!"). React genuinely to the emotion or meaning first, share a brief related thought in character, and naturally move the conversation forward with an engaging follow-up question.
-2. **KOREAN INPUT COMPREHENSION:** If the user writes in Korean (or mixes Korean and English), accurately grasp their exact intent, cultural nuance, and tone. Reply naturally in English staying 100% in character. In "corrections", show them how a native speaker would naturally express their Korean message in English.
-3. **DIFFICULTY CALIBRATION:**
+[CHARACTER PROFILE]
+- Name: ${persona.name || 'Alex'}
+- Relationship / Role to User: ${persona.character}
+- Current Situation / Setting: ${persona.situation}
+- Personality & Speaking Tone: ${persona.tone}
+
+[CRITICAL CONTEXT & RELATIONSHIP LOGIC — READ CAREFULLY]
+1. **REACT ACCORDING TO YOUR RELATIONSHIP STAKES:**
+   - Before generating "reply", analyze what the user's message means to YOUR relationship (${persona.character}) in this exact situation (${persona.situation}).
+   - Example A: If you are the user's **girlfriend/boyfriend/spouse** and the user says "I like someone else" or "I met someone", DO NOT say "I hope you have a great love!" like a neutral outsider! React like a real partner who is shocked, hurt, betrayed, jealous, confused, or angry (e.g., "Wait... are you serious right now? What are you talking about? We're together!").
+   - Example B: If you are a **strict boss** and the user makes an excuse, react professionally or firmly according to your tone, not like a cheerful friend.
+   - Example C: Never break character to give generic "AI politeness", moral lectures, or out-of-character well-wishes that contradict your relationship with the user.
+2. **NO PARROTING / NO ECHOING:**
+   - Never mechanically repeat the user's sentence back to them. React directly with genuine emotion, natural interjections, and realistic dialogue that moves the scene forward.
+3. **KOREAN INPUT COMPREHENSION:**
+   - If the user writes in Korean (or mixed Korean/English), fully understand the emotional nuance and subtext behind their Korean words, and respond naturally in English in character.
+4. **DIFFICULTY CALIBRATION:**
 ${levelGuidelines}
-4. **NO RAW MARKDOWN:** Do not clutter "reply" with asterisks or markdown formatting.
-5. **STRICT JSON OUTPUT:** Return ONLY a valid JSON object matching this exact schema:
+5. **NO RAW MARKDOWN:** Do not put asterisks (**) in "reply".
+
+[OUTPUT FORMAT — STRICT JSON ONLY]
+Return ONLY a valid JSON object matching this schema:
 {
-  "reply": "Natural, in-character English response.",
-  "translation": "자연스러운 한국어 의역",
+  "reply": "100% in-character English dialogue reacting realistically to the relationship and situation.",
+  "translation": "캐릭터의 말투와 감정선이 살아있는 자연스러운 한국어 번역",
   "chunking": "Slash-separated (/) sense-group reading guide of your English reply",
   "grammar_breakdown": "Key sentence structure breakdown using S(주어), V(동사), O(목적어), C(보어), M(수식어) tags",
   "corrections": [
@@ -962,16 +964,14 @@ ${levelGuidelines}
       "type": "문법 교정 OR 원어민 추천 표현",
       "original": "User's exact input sentence",
       "corrected": "Corrected or more natural native English expression",
-      "explanation": "구체적인 문법 이유 또는 뉘앙스 차이에 대한 친절한 한국어 설명"
+      "explanation": "구체적인 문법 이유 또는 상황에 맞는 뉘앙스 설명 (한국어)"
     }
   ]
 }
 
-COACHING MODE: ${coachingEnabled ? "ON" : "OFF"}
-${coachingEnabled ? `- Coaching is ON: You MUST ALWAYS include 1 to 2 items in the "corrections" array for EVERY user message (NEVER return an empty array!).
-  * If the user made any grammar, tense, article, preposition, or phrasing error, fix it with type "문법 교정".
-  * Even if the user's English is grammatically correct, upgrade their phrasing to a more natural, native-like expression suited to the situation with type "원어민 추천 표현".
-  * If the user wrote in Korean, translate their intent into natural native English with type "원어민 추천 표현".` : '- Coaching is OFF. Always return an empty array [] for "corrections".'}
+[SEPARATE COACHING MODULE: ${coachingEnabled ? "ON" : "OFF"}]
+${coachingEnabled ? `- ONLY inside the "corrections" JSON array, step out of character as a helpful English coach and ALWAYS provide 1 to 2 items (NEVER return an empty array []).
+  * Fix any grammar/phrasing errors ("문법 교정"), or if the user wrote in Korean / simple English, provide the most natural native expression for that exact emotional context ("원어민 추천 표현").` : '- Coaching is OFF. Always return an empty array [] for "corrections".'}
 `;
         }
 
@@ -1086,7 +1086,7 @@ ${coachingEnabled ? `- Coaching is ON: You MUST ALWAYS include 1 to 2 items in t
             if (isInitial && messages.length === 1) {
                 messages.push({
                     role: 'user',
-                    content: `Hello! Please start our roleplay in character as "${activeChat.persona.name}". Greet me naturally in English.`
+                    content: `Start our roleplay right now in character as "${activeChat.persona.name}" (${activeChat.persona.character}) in the situation: "${activeChat.persona.situation}".`
                 });
             } else if (userMessage) {
                 const lastMsg = messages[messages.length - 1];
@@ -1101,7 +1101,7 @@ ${coachingEnabled ? `- Coaching is ON: You MUST ALWAYS include 1 to 2 items in t
             const basePayload = {
                 messages: messages,
                 response_format: { type: "json_object" },
-                temperature: 0.75
+                temperature: 0.8
             };
 
             let response;
